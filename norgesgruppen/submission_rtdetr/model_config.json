@@ -1,8 +1,0 @@
-{
-  "weights": "model.pt",
-  "imgsz": 640,
-  "conf": 0.2,
-  "iou": 0.5,
-  "max_det": 300,
-  "model_type": "rtdetr"
-}
