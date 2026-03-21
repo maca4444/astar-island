@@ -1,7 +1,19 @@
 import argparse
 from pathlib import Path
 
+import torch
 from ultralytics import RTDETR
+
+
+_ORIGINAL_TORCH_LOAD = torch.load
+
+
+def trusted_torch_load(*args, **kwargs):
+    kwargs.setdefault("weights_only", False)
+    return _ORIGINAL_TORCH_LOAD(*args, **kwargs)
+
+
+torch.load = trusted_torch_load
 
 
 def parse_args() -> argparse.Namespace:
